@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 标题栏（可拖动） -->
+  <div class="title-bar">
+    <span class="title-text">🍅 番茄钟</span>
+    <button class="close-btn" id="closeBtn">✕</button>
+  </div>
+
+  <!-- 阶段标签 -->
+  <div class="phase-tabs">
+    <button class="phase-tab active" data-phase="work">工作</button>
+    <button class="phase-tab" data-phase="shortBreak">短休息</button>
+    <button class="phase-tab" data-phase="longBreak">长休息</button>
+  </div>
+
+  <!-- 中央：圆环 + 番茄 + 倒计时 -->
+  <div class="timer-container">
+    <svg class="timer-ring" viewBox="0 0 200 200">
+      <!-- 背景圆环 -->
+      <circle class="ring-bg" cx="100" cy="100" r="90" />
+      <!-- 进度圆环 -->
+      <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="90" />
+    </svg>
+
+    <!-- 可爱番茄 -->
+    <div class="tomato-wrapper" id="tomatoWrapper">
+      <svg class="tomato-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- 番茄身体 -->
+        <ellipse cx="60" cy="72" rx="44" ry="40" fill="#FF6B6B" />
+        <ellipse cx="60" cy="72" rx="44" ry="40" fill="url(#tomatoShine)" />
+        <!-- 高光 -->
+        <ellipse cx="44" cy="58" rx="10" ry="14" fill="#FF8E8E" opacity="0.6" />
+        <!-- 叶子 -->
+        <ellipse cx="52" cy="34" rx="14" ry="6" fill="#51CF66" transform="rotate(-20 52 34)" />
+        <ellipse cx="68" cy="34" rx="14" ry="6" fill="#51CF66" transform="rotate(20 68 34)" />
+        <ellipse cx="60" cy="32" rx="5" ry="8" fill="#40C057" />
+        <!-- 茎 -->
+        <rect x="58" y="22" width="4" height="12" rx="2" fill="#40C057" />
+        <!-- 左眼 -->
+        <circle cx="48" cy="68" r="4" fill="#333" />
+        <circle cx="46.5" cy="66.5" r="1.5" fill="#fff" />
+        <!-- 右眼 -->
+        <circle cx="72" cy="68" r="4" fill="#333" />
+        <circle cx="70.5" cy="66.5" r="1.5" fill="#fff" />
+        <!-- 嘴巴（默认微笑） -->
+        <path class="mouth smile" d="M 52 80 Q 60 88 68 80" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- 腮红 -->
+        <ellipse cx="38" cy="78" rx="7" ry="4" fill="#FFB3B3" opacity="0.5" />
+        <ellipse cx="82" cy="78" rx="7" ry="4" fill="#FFB3B3" opacity="0.5" />
+        <!-- 渐变定义 -->
+        <defs>
+          <radialGradient id="tomatoShine" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#FF8E8E" stop-opacity="0.4" />
+            <stop offset="100%" stop-color="#FF6B6B" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- 倒计时文字 -->
+    <div class="timer-text" id="timerText">25:00</div>
+  </div>
+
+  <!-- 阶段提示文字 -->
+  <div class="phase-label" id="phaseLabel">🍅 专注工作中...</div>
+
+  <!-- 控制按钮 -->
+  <div class="controls">
+    <button class="ctrl-btn reset-btn" id="resetBtn" title="重置">
+      <svg viewBox="0 0 24 24" width="22" height="22">
+        <path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/>
+      </svg>
+    </button>
+    <button class="ctrl-btn start-btn" id="startBtn" title="开始">
+      <svg viewBox="0 0 24 24" width="28" height="28" class="play-icon">
+        <path d="M8 5v14l11-7z" fill="currentColor"/>
+      </svg>
+      <svg viewBox="0 0 24 24" width="28" height="28" class="pause-icon" style="display:none">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/>
+      </svg>
+    </button>
+    <button class="ctrl-btn skip-btn" id="skipBtn" title="跳过">
+      <svg viewBox="0 0 24 24" width="22" height="22">
+        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 番茄计数 -->
+  <div class="tomato-count">
+    <span class="count-label">已完成：</span>
+    <div class="count-tomatoes" id="countTomatoes">
+      <!-- 小番茄图标会动态添加 -->
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

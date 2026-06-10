@@ -1,0 +1,334 @@
+/* ===== 基础重置 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #FFF9F0;
+  overflow: hidden;
+  user-select: none;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== 标题栏（可拖动） ===== */
+.title-bar {
+  width: 100%;
+  height: 36px;
+  background: #FF6B6B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: drag;
+  position: relative;
+}
+
+.title-text {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.close-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.8);
+  font-size: 16px;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: no-drag;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+}
+
+/* ===== 阶段标签 ===== */
+.phase-tabs {
+  display: flex;
+  gap: 0;
+  margin-top: 16px;
+  background: #FFF0E6;
+  border-radius: 20px;
+  padding: 3px;
+  overflow: hidden;
+}
+
+.phase-tab {
+  padding: 8px 20px;
+  border: none;
+  background: transparent;
+  color: #CC7777;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 18px;
+  transition: all 0.3s ease;
+}
+
+.phase-tab.active {
+  background: #FF6B6B;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(255,107,107,0.4);
+}
+
+.phase-tab:hover:not(.active) {
+  color: #FF6B6B;
+}
+
+.phase-tab[data-phase="shortBreak"].active {
+  background: #51CF66;
+  box-shadow: 0 2px 8px rgba(81,207,102,0.4);
+}
+.phase-tab[data-phase="shortBreak"]:hover:not(.active) {
+  color: #51CF66;
+}
+
+.phase-tab[data-phase="longBreak"].active {
+  background: #5C7CFA;
+  box-shadow: 0 2px 8px rgba(92,124,250,0.4);
+}
+.phase-tab[data-phase="longBreak"]:hover:not(.active) {
+  color: #5C7CFA;
+}
+
+/* ===== 计时器容器 ===== */
+.timer-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== SVG 圆环 ===== */
+.timer-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #FFE8E0;
+  stroke-width: 8;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #FF6B6B;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 565.48; /* 2 * PI * 90 */
+  stroke-dashoffset: 0;
+  transition: stroke 0.5s ease, stroke-dashoffset 0.5s ease;
+}
+
+.phase-shortBreak .ring-progress {
+  stroke: #51CF66;
+}
+.phase-longBreak .ring-progress {
+  stroke: #5C7CFA;
+}
+.phase-work .ring-progress {
+  stroke: #FF6B6B;
+}
+
+/* ===== 番茄 SVG ===== */
+.tomato-wrapper {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+}
+
+.tomato-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 番茄动画 ===== */
+.tomato-wrapper {
+  animation: tomato-idle 3s ease-in-out infinite;
+}
+
+/* 工作状态：轻微摇晃 */
+.running .tomato-wrapper {
+  animation: tomato-wobble 1.5s ease-in-out infinite;
+}
+
+/* 完成庆祝 */
+.celebrating .tomato-wrapper {
+  animation: tomato-celebrate 0.6s ease-in-out 3;
+}
+
+@keyframes tomato-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes tomato-wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes tomato-celebrate {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-15px) scale(1.1); }
+}
+
+/* ===== 倒计时文字 ===== */
+.timer-text {
+  position: absolute;
+  bottom: -8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #555;
+  background: rgba(255,249,240,0.85);
+  padding: 2px 12px;
+  border-radius: 12px;
+  letter-spacing: 2px;
+}
+
+/* ===== 阶段提示 ===== */
+.phase-label {
+  margin-top: 20px;
+  font-size: 15px;
+  color: #888;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+/* ===== 控制按钮 ===== */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.ctrl-btn {
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: #fff;
+}
+
+.ctrl-btn:active {
+  transform: scale(0.9);
+}
+
+.start-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #FF6B6B;
+  box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+}
+
+.start-btn:hover {
+  background: #FF5252;
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(255,107,107,0.5);
+}
+
+.reset-btn, .skip-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFD8CC;
+  color: #FF6B6B;
+}
+
+.reset-btn:hover, .skip-btn:hover {
+  background: #FFBFAA;
+  transform: scale(1.1);
+}
+
+/* ===== 番茄计数 ===== */
+.tomato-count {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-label {
+  font-size: 13px;
+  color: #AAA;
+}
+
+.count-tomatoes {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.mini-tomato {
+  font-size: 18px;
+  animation: pop-in 0.3s ease-out;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.3); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== 番茄嘴巴表情切换 ===== */
+.mouth.frown {
+  d: path("M 52 84 Q 60 78 68 84");
+}
+
+.mouth.working {
+  d: path("M 54 82 L 66 82");
+  stroke-width: 2.5;
+}
+
+.mouth.happy {
+  d: path("M 50 78 Q 60 90 70 78");
+}
+
+/* ===== 按钮弹跳 ===== */
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* ===== 暗示休息状态背景微变 ===== */
+body.phase-shortBreak {
+  background: #F0FFF0;
+}
+body.phase-longBreak {
+  background: #F0F0FF;
+}
+
+.title-bar.phase-shortBreak {
+  background: #51CF66;
+}
+.title-bar.phase-longBreak {
+  background: #5C7CFA;
+}
